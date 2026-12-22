@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Keystone Social Report</title>
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<style>
+:root {
+  --navy: #052c4c;
+  --gold: #c8962e;
+  --ink: #102033;
+  --paper: #f4efe6;
+  --card: #ffffff;
+  --muted: #3d4d5c;
+  --line: #d7d0c4;
+  --fb: #1877F2;
+  --yt: #c41212;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Segoe UI", Tahoma, Arial, Helvetica, sans-serif;
+  font-size: 20px;
+  line-height: 1.35;
+}
+.hdr {
+  background: var(--navy);
+  color: #fff;
+  padding: 28px 36px;
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+.hdr img {
+  height: 76px;
+  background: #fff;
+  border-radius: 10px;
+  padding: 7px;
+}
+.hdr h1 {
+  margin: 0;
+  font-size: 2.15rem;
+  letter-spacing: -0.02em;
+  font-weight: 800;
+}
+.hdr .updated {
+  margin: 8px 0 0;
+  color: var(--gold);
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+.wrap {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 22px 22px 48px;
+}
+section.plat {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 22px 24px 26px;
+  margin: 20px 0;
+  box-shadow: 0 1px 0 rgba(16,32,51,.04);
+}
+.plat h2 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 6px;
+  font-size: 1.85rem;
+  color: var(--navy);
+}
+.sub {
+  margin: 0 0 18px;
+  color: var(--muted);
+  font-size: 1.05rem;
+}
+.picon { width: 36px; height: 36px; flex: 0 0 36px; }
+.cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin: 8px 0 22px;
+}
+.card {
+  background: var(--navy);
+  color: #fff;
+  border-radius: 14px;
+  padding: 16px 14px 14px;
+  text-align: center;
+  min-height: 126px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.card.fb { background: #145db8; }
+.card.yt { background: #a10f0f; }
+.card.x { background: #111; }
+.cards3 { grid-template-columns: repeat(3, 1fr); }
+.note.extra { color: var(--ink); font-size: 1.08rem; font-weight: 600; }
+.card.ig { background: linear-gradient(135deg, #f77737 0%, #e1306c 45%, #c13584 70%, #833ab4 100%); }
+.card .n {
+  font-size: 3.15rem;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+.card .l {
+  margin-top: 8px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #f3e2b8;
+}
+.bars {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin: 4px 0 12px;
+}
+.bar {
+  display: grid;
+  grid-template-columns: minmax(110px, 32%) minmax(80px, 1fr) 58px;
+  align-items: center;
+  gap: 10px;
+}
+.bl {
+  font-weight: 700;
+  font-size: 1.02rem;
+  line-height: 1.2;
+}
+.track {
+  background: #ece8df;
+  height: 22px;
+  border-radius: 5px;
+  overflow: hidden;
+}
+.fill {
+  display: block;
+  height: 22px;
+  border-radius: 5px;
+}
+.bv {
+  font-weight: 800;
+  font-size: 1.15rem;
+  text-align: right;
+  color: var(--navy);
+}
+h3 {
+  margin: 18px 0 10px;
+  font-size: 1.25rem;
+  color: var(--navy);
+}
+.table-wrap { overflow-x: auto; }
+table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 1.02rem;
+}
+th {
+  background: var(--navy);
+  color: #fff;
+  text-align: right;
+  padding: 10px 8px;
+  font-weight: 700;
+}
+th:first-child, td:first-child { text-align: left; }
+td {
+  padding: 9px 8px;
+  border-bottom: 1px solid var(--line);
+  text-align: right;
+  vertical-align: top;
+}
+td:first-child { font-weight: 650; }
+tr:nth-child(even) td { background: #faf7f1; }
+a { color: var(--navy); font-weight: 700; }
+.tag {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  font-size: .78rem;
+  font-weight: 800;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+.tag-gold { background: #f3e2b8; color: #6a4a10; }
+.tag-mute { background: #ececec; color: #444; }
+.tag-new { background: #d7ecff; color: #0b4a86; }
+.tips {
+  margin: 8px 0 0 18px;
+  padding: 0;
+}
+.tips li { margin: 6px 0; }
+.soon {
+  border: 3px dashed #888;
+  border-radius: 14px;
+  padding: 28px 20px;
+  text-align: center;
+  background: #fafafa;
+}
+.soon strong {
+  display: block;
+  font-size: 1.8rem;
+  color: #111;
+  margin-bottom: 8px;
+}
+.soon p { margin: 0; color: var(--muted); font-size: 1.15rem; }
+.note {
+  margin: 10px 0 0;
+  color: var(--muted);
+  font-size: 1rem;
+}
+@media (max-width: 800px) {
+  .hdr { padding: 18px 16px; }
+  .hdr h1 { font-size: 1.55rem; }
+  .hdr img { height: 58px; }
+  .cards, .cards3 { grid-template-columns: 1fr 1fr; }
+  .card .n { font-size: 2.55rem; }
+  .wrap { padding: 14px 12px 36px; }
+  .bar { grid-template-columns: 1fr 52px; }
+  .bl { grid-column: 1 / -1; }
+  .track { grid-column: 1; }
+}
+@media (max-width: 520px) {
+  .cards, .cards3 { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<header class="hdr">
+  <img src="logo.png" alt="Keystone Lifetime Planning">
+  <div>
+    <h1>Keystone Social Report</h1>
+    <p class="updated">Updated Dec 22, 2026, 12:15 AM Mountain Time</p>
+  </div>
+</header>
+<div class="wrap">
+
+<section class="plat" id="facebook">
+  <h2><svg class="picon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#1877F2"/><path fill="#fff" d="M13.5 20v-7.2h2.4l.4-2.8h-2.8V8.4c0-.8.2-1.4 1.4-1.4h1.5V4.5c-.3 0-1.2-.1-2.2-.1-2.2 0-3.6 1.3-3.6 3.8v1.8H8.3v2.8h2.3V20h2.9z"/></svg> Facebook</h2>
+  <p class="sub">Oct 31 to Dec 21, 2026</p>
+  <div class="cards">
+    <div class="card fb"><div class="n">1.8K</div><div class="l">Views</div></div>
+    <div class="card fb"><div class="n">26</div><div class="l">Posts and stories</div></div>
+    <div class="card fb"><div class="n">21</div><div class="l">Interactions</div></div>
+    <div class="card fb"><div class="n">1</div><div class="l">Link click</div></div>
+  </div>
+  <p class="note extra">Also in this range: 45 page followers, 1,324 viewers, 135 page visits, 26 follows.</p>
+  <h3>Views by post</h3>
+  <div class="bars" role="img" aria-label="Facebook views for each post"><div class="bar"><span class="bl">Dec 21 Financial Seatbelt reel (no caption)</span><span class="track"><span class="fill" style="width:100.0%;background:#1877F2"></span></span><span class="bv">270</span></div><div class="bar"><span class="bl">Dec 3 Annuities video</span><span class="track"><span class="fill" style="width:90.4%;background:#1877F2"></span></span><span class="bv">244</span></div><div class="bar"><span class="bl">Dec 17 first paycheck / tax buckets reel</span><span class="track"><span class="fill" style="width:75.2%;background:#1877F2"></span></span><span class="bv">203</span></div><div class="bar"><span class="bl">Dec 16 Downpour on your retirement reel</span><span class="track"><span class="fill" style="width:70.7%;background:#1877F2"></span></span><span class="bv">191</span></div><div class="bar"><span class="bl">Oct 31 policy video (2nd)</span><span class="track"><span class="fill" style="width:64.1%;background:#1877F2"></span></span><span class="bv">173</span></div><div class="bar"><span class="bl">Dec 18 How long will it take your money to double? reel</span><span class="track"><span class="fill" style="width:54.1%;background:#1877F2"></span></span><span class="bv">146</span></div><div class="bar"><span class="bl">Dec 15 MoneyTree reel</span><span class="track"><span class="fill" style="width:48.5%;background:#1877F2"></span></span><span class="bv">131</span></div><div class="bar"><span class="bl">Oct 31 policy video (1st)</span><span class="track"><span class="fill" style="width:38.9%;background:#1877F2"></span></span><span class="bv">105</span></div><div class="bar"><span class="bl">Nov 16 Mike and Sarah slides</span><span class="track"><span class="fill" style="width:22.2%;background:#1877F2"></span></span><span class="bv">60</span></div><div class="bar"><span class="bl">Nov 11 photo</span><span class="track"><span class="fill" style="width:15.6%;background:#1877F2"></span></span><span class="bv">42</span></div><div class="bar"><span class="bl">Nov 10 Taking Control video</span><span class="track"><span class="fill" style="width:15.2%;background:#1877F2"></span></span><span class="bv">41</span></div><div class="bar"><span class="bl">Nov 6 retirement photo</span><span class="track"><span class="fill" style="width:13.0%;background:#1877F2"></span></span><span class="bv">35</span></div><div class="bar"><span class="bl">Nov 10 photo</span><span class="track"><span class="fill" style="width:12.2%;background:#1877F2"></span></span><span class="bv">33</span></div><div class="bar"><span class="bl">Nov 6 video</span><span class="track"><span class="fill" style="width:8.9%;background:#1877F2"></span></span><span class="bv">24</span></div><div class="bar"><span class="bl">Nov 12 Tax-Advantaged video</span><span class="track"><span class="fill" style="width:8.1%;background:#1877F2"></span></span><span class="bv">22</span></div><div class="bar"><span class="bl">Nov 11 video (separate post, no caption)</span><span class="track"><span class="fill" style="width:7.8%;background:#1877F2"></span></span><span class="bv">21</span></div><div class="bar"><span class="bl">Nov 11 video (no caption)</span><span class="track"><span class="fill" style="width:6.7%;background:#1877F2"></span></span><span class="bv">18</span></div><div class="bar"><span class="bl">Dec 15 reel (hashtags only)</span><span class="track"><span class="fill" style="width:3.3%;background:#1877F2"></span></span><span class="bv">9</span></div><div class="bar"><span class="bl">Dec 3 Freedom Day video</span><span class="track"><span class="fill" style="width:2.2%;background:#1877F2"></span></span><span class="bv">6</span></div><div class="bar"><span class="bl">Dec 15 My CPA told me to buy a NEW TRUCK! reel</span><span class="track"><span class="fill" style="width:2.0%;background:#1877F2"></span></span><span class="bv">5</span></div><div class="bar"><span class="bl">Dec 3 FREEDOM DAY! video</span><span class="track"><span class="fill" style="width:2.0%;background:#1877F2"></span></span><span class="bv">3</span></div><div class="bar"><span class="bl">Dec 14 story (6:00pm)</span><span class="track"><span class="fill" style="width:6px;background:#1877F2"></span></span><span class="bv">0</span></div><div class="bar"><span class="bl">Dec 14 story (5:57pm)</span><span class="track"><span class="fill" style="width:6px;background:#1877F2"></span></span><span class="bv">0</span></div><div class="bar"><span class="bl">Dec 2 story (5:18pm)</span><span class="track"><span class="fill" style="width:6px;background:#1877F2"></span></span><span class="bv">0</span></div><div class="bar"><span class="bl">Dec 18 story (8:19pm)</span><span class="track"><span class="fill" style="width:5.9%;background:#1877F2"></span></span><span class="bv">16</span></div><div class="bar"><span class="bl">Dec 18 story (8:18pm)</span><span class="track"><span class="fill" style="width:7.0%;background:#1877F2"></span></span><span class="bv">19</span></div></div>
+  <h3>Every post</h3>
+  <div class="table-wrap">
+  <table>
+    <tr><th>Post</th><th>Views</th><th>People</th><th>Likes</th><th>Comments</th><th>Shares</th><th>Avg watch</th></tr>
+    <tr><td>Dec 21 Financial Seatbelt reel (no caption) <span class="tag tag-gold">Top</span></td><td>270</td><td>259</td><td>1</td><td>0</td><td>0</td><td>4s</td></tr><tr><td>Dec 3 Annuities video </td><td>244</td><td>230</td><td>0</td><td>1</td><td>0</td><td>3s</td></tr><tr><td>Dec 17 first paycheck / tax buckets reel </td><td>203</td><td>187</td><td>0</td><td>0</td><td>0</td><td>5s</td></tr><tr><td>Dec 16 Downpour on your retirement reel </td><td>191</td><td>179</td><td>0</td><td>0</td><td>0</td><td>3s</td></tr><tr><td>Oct 31 policy video (2nd) <span class="tag tag-gold">Strong</span></td><td>173</td><td>140</td><td>3</td><td>2</td><td>0</td><td>5s</td></tr><tr><td>Dec 18 How long will it take your money to double? reel </td><td>146</td><td>139</td><td>1</td><td>0</td><td>0</td><td>6s</td></tr><tr><td>Dec 15 MoneyTree reel </td><td>131</td><td>117</td><td>2</td><td>0</td><td>0</td><td>6s</td></tr><tr><td>Oct 31 policy video (1st) </td><td>105</td><td>86</td><td>0</td><td>0</td><td>0</td><td>5s</td></tr><tr><td>Nov 16 Mike and Sarah slides </td><td>60</td><td>13</td><td>0</td><td>1</td><td>0</td><td>-</td></tr><tr><td>Nov 11 photo </td><td>42</td><td>9</td><td>0</td><td>0</td><td>0</td><td>-</td></tr><tr><td>Nov 10 Taking Control video <span class="tag tag-gold">Best watched</span></td><td>41</td><td>12</td><td>1</td><td>0</td><td>1</td><td>1m 3s</td></tr><tr><td>Nov 6 retirement photo <span class="tag tag-gold">Got a click</span></td><td>35</td><td>10</td><td>0</td><td>0</td><td>0</td><td>-</td></tr><tr><td>Nov 10 photo </td><td>33</td><td>12</td><td>0</td><td>0</td><td>0</td><td>-</td></tr><tr><td>Nov 6 video </td><td>24</td><td>7</td><td>1</td><td>0</td><td>1</td><td>13s</td></tr><tr><td>Nov 12 Tax-Advantaged video </td><td>22</td><td>10</td><td>1</td><td>0</td><td>0</td><td>8s</td></tr><tr><td>Nov 11 video (separate post, no caption) <span class="tag tag-mute">No caption</span></td><td>21</td><td>8</td><td>0</td><td>0</td><td>0</td><td>-</td></tr><tr><td>Nov 11 video (no caption) <span class="tag tag-mute">No caption</span></td><td>18</td><td>8</td><td>0</td><td>0</td><td>0</td><td>-</td></tr><tr><td>Dec 15 reel (hashtags only) </td><td>9</td><td>6</td><td>0</td><td>0</td><td>0</td><td>10s</td></tr><tr><td>Dec 3 Freedom Day video </td><td>6</td><td>5</td><td>0</td><td>0</td><td>0</td><td>5s</td></tr><tr><td>Dec 15 My CPA told me to buy a NEW TRUCK! reel </td><td>5</td><td>5</td><td>0</td><td>0</td><td>0</td><td>9s</td></tr><tr><td>Dec 3 FREEDOM DAY! video </td><td>3</td><td>3</td><td>0</td><td>0</td><td>0</td><td>1s</td></tr><tr><td>Dec 14 story (6:00pm) </td><td>0</td><td>0</td><td>0</td><td>-</td><td>0</td><td>-</td></tr><tr><td>Dec 14 story (5:57pm) </td><td>0</td><td>0</td><td>0</td><td>-</td><td>0</td><td>-</td></tr><tr><td>Dec 2 story (5:18pm) </td><td>0</td><td>0</td><td>1</td><td>-</td><td>0</td><td>-</td></tr><tr><td>Dec 18 story (8:19pm) </td><td>16</td><td>-</td><td>1</td><td>-</td><td>0</td><td>-</td></tr><tr><td>Dec 18 story (8:18pm) </td><td>19</td><td>-</td><td>0</td><td>-</td><td>0</td><td>-</td></tr>
+  </table>
+  </div>
+  <p class="note">People means how many different people saw it. A hyphen means Facebook did not show a number. Meta Business Suite Insights, Dec 22, 2026, about 12:10 AM Mountain Time (date range Oct 31 to Dec 21; new Dec 21 Financial Seatbelt reel, no new Facebook stories since Dec 18)</p>
+</section>
+
+<section class="plat" id="youtube">
+  <h2><svg class="picon" viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="4" width="22" height="16" rx="5" fill="#c41212"/><path fill="#fff" d="M10 8.5v7l6-3.5-6-3.5z"/></svg> YouTube</h2>
+  <p class="sub">7 videos and 16 Shorts on <a href="https://www.youtube.com/@keystonelifetimeplanning">@keystonelifetimeplanning</a></p>
+  <div class="cards">
+    <div class="card yt"><div class="n">892</div><div class="l">Views</div></div>
+    <div class="card yt"><div class="n">23</div><div class="l">Videos and Shorts</div></div>
+    <div class="card yt"><div class="n">10</div><div class="l">Likes</div></div>
+    <div class="card yt"><div class="n">2</div><div class="l">Subscribers</div></div>
+  </div>
+  <h3>Views by video</h3>
+  <div class="bars" role="img" aria-label="YouTube views for each video"><div class="bar"><span class="bl">Dec 8 Where to wash my big truck Short</span><span class="track"><span class="fill" style="width:100.0%;background:#c41212"></span></span><span class="bv">475</span></div><div class="bar"><span class="bl">Dec 14 What Taxes can do to your retireme... Short</span><span class="track"><span class="fill" style="width:19.4%;background:#c41212"></span></span><span class="bv">92</span></div><div class="bar"><span class="bl">Dec 9 Why are the tacks under the shed Short</span><span class="track"><span class="fill" style="width:8.6%;background:#c41212"></span></span><span class="bv">41</span></div><div class="bar"><span class="bl">Dec 10 The Tax Shelter Short</span><span class="track"><span class="fill" style="width:8.4%;background:#c41212"></span></span><span class="bv">40</span></div><div class="bar"><span class="bl">Nov 12 Tax-Advantaged video</span><span class="track"><span class="fill" style="width:7.2%;background:#c41212"></span></span><span class="bv">34</span></div><div class="bar"><span class="bl">Nov 15 myth Short</span><span class="track"><span class="fill" style="width:7.2%;background:#c41212"></span></span><span class="bv">34</span></div><div class="bar"><span class="bl">Dec 18 Rule of 72 Legacy Short</span><span class="track"><span class="fill" style="width:6.7%;background:#c41212"></span></span><span class="bv">32</span></div><div class="bar"><span class="bl">Oct 31 policy video</span><span class="track"><span class="fill" style="width:4.4%;background:#c41212"></span></span><span class="bv">21</span></div><div class="bar"><span class="bl">Dec 17 Where did all that money go with m... Short</span><span class="track"><span class="fill" style="width:4.2%;background:#c41212"></span></span><span class="bv">20</span></div><div class="bar"><span class="bl">Dec 4 Time, Risk and Taxes: Is an IUL Ri... video</span><span class="track"><span class="fill" style="width:4.0%;background:#c41212"></span></span><span class="bv">19</span></div><div class="bar"><span class="bl">Nov 6 Generational Wealth video</span><span class="track"><span class="fill" style="width:3.4%;background:#c41212"></span></span><span class="bv">16</span></div><div class="bar"><span class="bl">Dec 10 Retirement- PROTECT IT! GROW IT! P... video</span><span class="track"><span class="fill" style="width:2.9%;background:#c41212"></span></span><span class="bv">14</span></div><div class="bar"><span class="bl">Dec 6 Rule of 72 Short</span><span class="track"><span class="fill" style="width:2.3%;background:#c41212"></span></span><span class="bv">11</span></div><div class="bar"><span class="bl">Dec 15 MoneyTree#wealthbuilding#financial... Short</span><span class="track"><span class="fill" style="width:2.0%;background:#c41212"></span></span><span class="bv">9</span></div><div class="bar"><span class="bl">Dec 21 Financial Seatbelt.  Are you buckl... Short</span><span class="track"><span class="fill" style="width:2.0%;background:#c41212"></span></span><span class="bv">6</span></div><div class="bar"><span class="bl">Nov 23 Protect your life (1st)</span><span class="track"><span class="fill" style="width:2.0%;background:#c41212"></span></span><span class="bv">6</span></div><div class="bar"><span class="bl">Oct 30 policy Short</span><span class="track"><span class="fill" style="width:2.0%;background:#c41212"></span></span><span class="bv">6</span></div><div class="bar"><span class="bl">Dec 3 Annuities video</span><span class="track"><span class="fill" style="width:2.0%;background:#c41212"></span></span><span class="bv">4</span></div><div class="bar"><span class="bl">Dec 2 Freedom Day video</span><span class="track"><span class="fill" style="width:2.0%;background:#c41212"></span></span><span class="bv">4</span></div><div class="bar"><span class="bl">Nov 23 Protect your life (2nd)</span><span class="track"><span class="fill" style="width:2.0%;background:#c41212"></span></span><span class="bv">4</span></div><div class="bar"><span class="bl">Dec 16 Downpour on your retirement Short</span><span class="track"><span class="fill" style="width:2.0%;background:#c41212"></span></span><span class="bv">2</span></div><div class="bar"><span class="bl">Dec 11 Where Your Bucket Is Leaking Short</span><span class="track"><span class="fill" style="width:2.0%;background:#c41212"></span></span><span class="bv">1</span></div><div class="bar"><span class="bl">Nov 30 CPA truck Short</span><span class="track"><span class="fill" style="width:2.0%;background:#c41212"></span></span><span class="bv">1</span></div></div>
+  <h3>Every video</h3>
+  <div class="table-wrap">
+  <table>
+    <tr><th>Video</th><th>Type</th><th>Posted</th><th>Length</th><th>Views</th><th>Likes</th><th>Comments</th></tr>
+    <tr><td><a href="https://www.youtube.com/shorts/ue8EeD0eFVw">Where to wash my big truck</a> <span class="tag tag-new">New</span></td><td>Short</td><td>Dec 8, 2026</td><td>1:02</td><td>475</td><td>4</td><td>0</td></tr><tr><td><a href="https://www.youtube.com/shorts/Rgc-7EusqXU">What Taxes can do to your retirement #wealthbuilding #financialfreedom #financialeducation</a> </td><td>Short</td><td>Dec 14, 2026</td><td>0:26</td><td>92</td><td>0</td><td>0</td></tr><tr><td><a href="https://www.youtube.com/shorts/0zYrmvIEN50">Why are the tacks under the shed</a> </td><td>Short</td><td>Dec 9, 2026</td><td>0:39</td><td>41</td><td>0</td><td>0</td></tr><tr><td><a href="https://www.youtube.com/shorts/nZTAatzYZMU">The Tax Shelter</a> </td><td>Short</td><td>Dec 10, 2026</td><td>0:21</td><td>40</td><td>0</td><td>0</td></tr><tr><td><a href="https://www.youtube.com/watch?v=XHeALG6vuZQ">What I Wish I&amp;#39;d Know Sooner About Building Tax-Advantaged Wealth</a> </td><td>Video</td><td>Nov 12, 2026</td><td>16:48</td><td>34</td><td>1</td><td>0</td></tr><tr><td><a href="https://www.youtube.com/shorts/eAXGI8YguNY">Myth: Buy term and invest the difference.</a> <span class="tag tag-gold">Top</span></td><td>Short</td><td>Nov 15, 2026</td><td>1:46</td><td>34</td><td>1</td><td>0</td></tr><tr><td><a href="https://www.youtube.com/shorts/P9mnwQrmU4I">Rule of 72 Legacy</a> </td><td>Short</td><td>Dec 18, 2026</td><td>0:34</td><td>32</td><td>0</td><td>0</td></tr><tr><td><a href="https://www.youtube.com/watch?v=YQhe77eyXQg">What does it look like to put money in a policy and actually use it?</a> </td><td>Video</td><td>Oct 31, 2026</td><td>16:25</td><td>21</td><td>1</td><td>0</td></tr><tr><td><a href="https://www.youtube.com/shorts/T_rag6V3TbA">Where did all that money go with my first check? Tax Buckets!</a> </td><td>Short</td><td>Dec 17, 2026</td><td>1:19</td><td>20</td><td>0</td><td>0</td></tr><tr><td><a href="https://www.youtube.com/watch?v=Ff-FPYQdDtQ">Time, Risk and Taxes: Is an IUL Right for You? | Bill Riggs</a> </td><td>Video</td><td>Dec 4, 2026</td><td>30:19</td><td>19</td><td>1</td><td>0</td></tr><tr><td><a href="https://www.youtube.com/watch?v=-D8PjuQSX04">Generational Wealth Opportunity</a> </td><td>Video</td><td>Nov 6, 2026</td><td>16:17</td><td>16</td><td>0</td><td>0</td></tr><tr><td><a href="https://www.youtube.com/watch?v=cck0hqno_QE">Retirement- PROTECT IT! GROW IT! PROVIDE LIFETIME INCOME with an Indexed Annuity</a> </td><td>Video</td><td>Dec 10, 2026</td><td>7:46</td><td>14</td><td>0</td><td>0</td></tr><tr><td><a href="https://www.youtube.com/shorts/X7Bapm3_OCc">Rule of 72</a> </td><td>Short</td><td>Dec 6, 2026</td><td>0:55</td><td>11</td><td>0</td><td>0</td></tr><tr><td><a href="https://www.youtube.com/shorts/TbZaJuB4wPU">MoneyTree#wealthbuilding#financialeducation #retirementplanning #financialfreedom</a> </td><td>Short</td><td>Dec 15, 2026</td><td>0:54</td><td>9</td><td>0</td><td>0</td></tr><tr><td><a href="https://www.youtube.com/shorts/528AVPx7A1g">Financial Seatbelt.  Are you buckled up?</a> </td><td>Short</td><td>Dec 21, 2026</td><td>0:39</td><td>6</td><td>0</td><td>0</td></tr><tr><td><a href="https://www.youtube.com/shorts/2fz4Vma8m-E">Protect your life and family</a> </td><td>Short</td><td>Nov 23, 2026</td><td>2:39</td><td>6</td><td>0</td><td>0</td></tr><tr><td><a href="https://www.youtube.com/shorts/v6tW89Blzeo">What does it look like to put money in a policy and actually use it?</a> </td><td>Short</td><td>Oct 30, 2026</td><td>0:45</td><td>6</td><td>0</td><td>0</td></tr><tr><td><a href="https://www.youtube.com/watch?v=5JeAwtxVOFM">Annuities are a great way to plan for retirement</a> </td><td>Video</td><td>Dec 3, 2026</td><td>1:27</td><td>4</td><td>0</td><td>0</td></tr><tr><td><a href="https://www.youtube.com/watch?v=fjU26loSZDE">Freedom Day</a> </td><td>Video</td><td>Dec 2, 2026</td><td>3:50</td><td>4</td><td>1</td><td>0</td></tr><tr><td><a href="https://www.youtube.com/shorts/X75BXdG03d4">Protect your life and family</a> </td><td>Short</td><td>Nov 23, 2026</td><td>2:39</td><td>4</td><td>0</td><td>0</td></tr><tr><td><a href="https://www.youtube.com/shorts/nfAYo3FXGQ4">Downpour on your retirement</a> </td><td>Short</td><td>Dec 16, 2026</td><td>0:59</td><td>2</td><td>0</td><td>0</td></tr><tr><td><a href="https://www.youtube.com/shorts/EcdY1xyhJn0">Where Your Bucket Is Leaking</a> </td><td>Short</td><td>Dec 11, 2026</td><td>0:21</td><td>1</td><td>1</td><td>0</td></tr><tr><td><a href="https://www.youtube.com/shorts/HaZvV27YIqs">My CPA told me to buy a NEW TRUCK!</a> </td><td>Short</td><td>Nov 30, 2026</td><td>1:18</td><td>1</td><td>0</td><td>0</td></tr>
+  </table>
+  </div>
+  <p class="note">Live public YouTube and RSS, Dec 22, 2026, 12:07 AM Mountain Time. Public views, likes, and comments. The channel page lists 892 total views and 2 subscribers.</p>
+</section>
+
+<section class="plat" id="instagram">
+  <h2><svg class="picon" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="igGrad" x1="0" y1="1" x2="1" y2="0"><stop offset="0%" stop-color="#f77737"/><stop offset="45%" stop-color="#e1306c"/><stop offset="100%" stop-color="#833ab4"/></linearGradient></defs><rect width="24" height="24" rx="6" fill="url(#igGrad)"/><rect x="6" y="6" width="12" height="12" rx="4" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="12" cy="12" r="3.2" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="16.2" cy="7.8" r="1.1" fill="#fff"/></svg> Instagram</h2>
+  <p class="sub"><a href="https://www.instagram.com/billriggs_keystone/">@billriggs_keystone</a></p>
+  <div class="cards">
+    <div class="card ig"><div class="n">433</div><div class="l">Followers</div></div>
+    <div class="card ig"><div class="n">736</div><div class="l">Following</div></div>
+    <div class="card ig"><div class="n">260</div><div class="l">Posts</div></div>
+  </div>
+  <h3>Insights for Oct 31 to Dec 21, 2026</h3><div class="cards"><div class="card ig"><div class="n">36.4K</div><div class="l">Views</div></div><div class="card ig"><div class="n">2.6K</div><div class="l">Reach</div></div><div class="card ig"><div class="n">576</div><div class="l">Interactions</div></div><div class="card ig"><div class="n">88</div><div class="l">Profile visits</div></div></div><p class="note extra">New follows in this range: 22.</p>
+  <h3>Views by post</h3><div class="bars" role="img" aria-label="Views by post"><div class="bar"><span class="bl">Dec 6 reel (no caption)</span><span class="track"><span class="fill" style="width:100.0%;background:#e1306c"></span></span><span class="bv">1092</span></div><div class="bar"><span class="bl">Nov 30 reel (no caption)</span><span class="track"><span class="fill" style="width:94.6%;background:#e1306c"></span></span><span class="bv">1033</span></div><div class="bar"><span class="bl">Dec 18 reel (How long will it take your money to double?)</span><span class="track"><span class="fill" style="width:47.5%;background:#e1306c"></span></span><span class="bv">519</span></div><div class="bar"><span class="bl">Nov 15 reel (no caption)</span><span class="track"><span class="fill" style="width:27.1%;background:#e1306c"></span></span><span class="bv">296</span></div><div class="bar"><span class="bl">Nov 14 photo (He saved my family all those years ago)</span><span class="track"><span class="fill" style="width:20.9%;background:#e1306c"></span></span><span class="bv">228</span></div><div class="bar"><span class="bl">Nov 9 photo (no caption)</span><span class="track"><span class="fill" style="width:16.7%;background:#e1306c"></span></span><span class="bv">182</span></div><div class="bar"><span class="bl">Nov 23 reel (no caption)</span><span class="track"><span class="fill" style="width:16.2%;background:#e1306c"></span></span><span class="bv">177</span></div><div class="bar"><span class="bl">Nov 13 photo (I Wish I Knew Then What I Know Now)</span><span class="track"><span class="fill" style="width:16.2%;background:#e1306c"></span></span><span class="bv">177</span></div><div class="bar"><span class="bl">Nov 16 carousel (This is an illustrative story about Mike...)</span><span class="track"><span class="fill" style="width:11.9%;background:#e1306c"></span></span><span class="bv">130</span></div><div class="bar"><span class="bl">Nov 10 reel (no caption)</span><span class="track"><span class="fill" style="width:10.8%;background:#e1306c"></span></span><span class="bv">118</span></div><div class="bar"><span class="bl">Nov 18 reel (What I wish I&#x27;d known sooner about build...)</span><span class="track"><span class="fill" style="width:10.5%;background:#e1306c"></span></span><span class="bv">115</span></div><div class="bar"><span class="bl">Nov 8 photo (no caption)</span><span class="track"><span class="fill" style="width:8.9%;background:#e1306c"></span></span><span class="bv">97</span></div><div class="bar"><span class="bl">Nov 12 reel (What I wish I&#x27;d known Sooner About Build...)</span><span class="track"><span class="fill" style="width:8.8%;background:#e1306c"></span></span><span class="bv">96</span></div><div class="bar"><span class="bl">Dec 4 reel (no caption)</span><span class="track"><span class="fill" style="width:8.7%;background:#e1306c"></span></span><span class="bv">95</span></div><div class="bar"><span class="bl">Dec 8 reel (hashtags only)</span><span class="track"><span class="fill" style="width:8.4%;background:#e1306c"></span></span><span class="bv">92</span></div><div class="bar"><span class="bl">Nov 10 reel (Taking Control of my $$ is a Game Changer!)</span><span class="track"><span class="fill" style="width:8.3%;background:#e1306c"></span></span><span class="bv">91</span></div><div class="bar"><span class="bl">Dec 2 reel (Freedom Day is coming with your retirement)</span><span class="track"><span class="fill" style="width:8.1%;background:#e1306c"></span></span><span class="bv">88</span></div><div class="bar"><span class="bl">Dec 4 reel (hashtags only)</span><span class="track"><span class="fill" style="width:7.8%;background:#e1306c"></span></span><span class="bv">85</span></div><div class="bar"><span class="bl">Nov 11 photo (no caption)</span><span class="track"><span class="fill" style="width:7.7%;background:#e1306c"></span></span><span class="bv">84</span></div><div class="bar"><span class="bl">Dec 17 reel (Remember the shock of your first paycheck?...)</span><span class="track"><span class="fill" style="width:7.6%;background:#e1306c"></span></span><span class="bv">83</span></div><div class="bar"><span class="bl">Nov 6 reel (no caption)</span><span class="track"><span class="fill" style="width:7.1%;background:#e1306c"></span></span><span class="bv">78</span></div><div class="bar"><span class="bl">Dec 13 reel (Protect retirement from the next market...)</span><span class="track"><span class="fill" style="width:7.0%;background:#e1306c"></span></span><span class="bv">76</span></div><div class="bar"><span class="bl">Dec 2 reel (no caption)</span><span class="track"><span class="fill" style="width:7.0%;background:#e1306c"></span></span><span class="bv">76</span></div><div class="bar"><span class="bl">Dec 9 reel (hashtags only)</span><span class="track"><span class="fill" style="width:5.4%;background:#e1306c"></span></span><span class="bv">59</span></div><div class="bar"><span class="bl">Dec 10 reel (hashtags only)</span><span class="track"><span class="fill" style="width:5.3%;background:#e1306c"></span></span><span class="bv">58</span></div><div class="bar"><span class="bl">Dec 15 reel (hashtags only)</span><span class="track"><span class="fill" style="width:5.2%;background:#e1306c"></span></span><span class="bv">57</span></div><div class="bar"><span class="bl">Dec 11 reel (hashtags only)</span><span class="track"><span class="fill" style="width:4.9%;background:#e1306c"></span></span><span class="bv">53</span></div><div class="bar"><span class="bl">Dec 16 reel (Downpour on your retirement!, 6:04pm)</span><span class="track"><span class="fill" style="width:4.4%;background:#e1306c"></span></span><span class="bv">48</span></div><div class="bar"><span class="bl">Dec 3 reel (Great Strategy for Retirement. Grow your...)</span><span class="track"><span class="fill" style="width:4.3%;background:#e1306c"></span></span><span class="bv">47</span></div><div class="bar"><span class="bl">Dec 21 reel (Financial Seatbelt, would you drive without a seatbelt?, 5:01pm)</span><span class="track"><span class="fill" style="width:3.8%;background:#e1306c"></span></span><span class="bv">42</span></div><div class="bar"><span class="bl">Dec 14 reel (hashtags only)</span><span class="track"><span class="fill" style="width:3.3%;background:#e1306c"></span></span><span class="bv">36</span></div><div class="bar"><span class="bl">Dec 21 reel (Financial Seatbelt, would you drive without a seatbelt?, 5:05pm)</span><span class="track"><span class="fill" style="width:3.1%;background:#e1306c"></span></span><span class="bv">34</span></div><div class="bar"><span class="bl">Dec 16 reel (Downpour on your retirement!, 6:08pm)</span><span class="track"><span class="fill" style="width:2.3%;background:#e1306c"></span></span><span class="bv">25</span></div></div>
+  <h3>Every post (33)</h3><div class="table-wrap"><table><tr><th>Post</th><th>Type</th><th>Posted</th><th>Views</th><th>Reach</th><th>Likes</th><th>Comments</th><th>Shares</th><th>Saves</th></tr><tr><td>Dec 6 reel (no caption) <span class="tag tag-gold">Top</span></td><td>Reel</td><td>Dec 6, 2026</td><td>1092</td><td>966</td><td>6</td><td>2</td><td>26</td><td>6</td></tr><tr><td>Nov 30 reel (no caption) <span class="tag tag-gold">Strong</span></td><td>Reel</td><td>Nov 30, 2026</td><td>1033</td><td>900</td><td>26</td><td>5</td><td>10</td><td>1</td></tr><tr><td>Dec 18 reel (How long will it take your money to double?) </td><td>Reel</td><td>Dec 18, 2026</td><td>519</td><td>469</td><td>0</td><td>0</td><td>2</td><td>0</td></tr><tr><td>Nov 15 reel (no caption) </td><td>Reel</td><td>Nov 15, 2026</td><td>296</td><td>197</td><td>16</td><td>5</td><td>1</td><td>0</td></tr><tr><td>Nov 14 photo (He saved my family all those years ago) </td><td>Photo</td><td>Nov 14, 2026</td><td>228</td><td>108</td><td>13</td><td>0</td><td>0</td><td>0</td></tr><tr><td>Nov 9 photo (no caption) </td><td>Photo</td><td>Nov 9, 2026</td><td>182</td><td>81</td><td>9</td><td>3</td><td>0</td><td>0</td></tr><tr><td>Nov 23 reel (no caption) </td><td>Reel</td><td>Nov 23, 2026</td><td>177</td><td>125</td><td>7</td><td>0</td><td>74</td><td>1</td></tr><tr><td>Nov 13 photo (I Wish I Knew Then What I Know Now) </td><td>Photo</td><td>Nov 13, 2026</td><td>177</td><td>82</td><td>16</td><td>0</td><td>35</td><td>0</td></tr><tr><td>Nov 16 carousel (This is an illustrative story about Mike...) </td><td>Carousel</td><td>Nov 16, 2026</td><td>130</td><td>48</td><td>4</td><td>1</td><td>0</td><td>0</td></tr><tr><td>Nov 10 reel (no caption) </td><td>Reel</td><td>Nov 10, 2026</td><td>118</td><td>70</td><td>7</td><td>0</td><td>0</td><td>0</td></tr><tr><td>Nov 18 reel (What I wish I&#x27;d known sooner about build...) </td><td>Reel</td><td>Nov 18, 2026</td><td>115</td><td>64</td><td>8</td><td>0</td><td>0</td><td>0</td></tr><tr><td>Nov 8 photo (no caption) </td><td>Photo</td><td>Nov 8, 2026</td><td>97</td><td>59</td><td>2</td><td>2</td><td>0</td><td>0</td></tr><tr><td>Nov 12 reel (What I wish I&#x27;d known Sooner About Build...) </td><td>Reel</td><td>Nov 12, 2026</td><td>96</td><td>59</td><td>7</td><td>0</td><td>0</td><td>0</td></tr><tr><td>Dec 4 reel (no caption) </td><td>Reel</td><td>Dec 4, 2026</td><td>95</td><td>79</td><td>2</td><td>1</td><td>0</td><td>0</td></tr><tr><td>Dec 8 reel (hashtags only) </td><td>Reel</td><td>Dec 8, 2026</td><td>92</td><td>64</td><td>9</td><td>2</td><td>0</td><td>0</td></tr><tr><td>Nov 10 reel (Taking Control of my $$ is a Game Changer!) </td><td>Reel</td><td>Nov 10, 2026</td><td>91</td><td>57</td><td>2</td><td>0</td><td>0</td><td>0</td></tr><tr><td>Dec 2 reel (Freedom Day is coming with your retirement) </td><td>Reel</td><td>Dec 2, 2026</td><td>88</td><td>61</td><td>4</td><td>0</td><td>2</td><td>0</td></tr><tr><td>Dec 4 reel (hashtags only) </td><td>Reel</td><td>Dec 4, 2026</td><td>85</td><td>47</td><td>1</td><td>0</td><td>0</td><td>0</td></tr><tr><td>Nov 11 photo (no caption) </td><td>Photo</td><td>Nov 11, 2026</td><td>84</td><td>49</td><td>4</td><td>0</td><td>0</td><td>0</td></tr><tr><td>Dec 17 reel (Remember the shock of your first paycheck?...) </td><td>Reel</td><td>Dec 17, 2026</td><td>83</td><td>80</td><td>4</td><td>2</td><td>0</td><td>0</td></tr><tr><td>Nov 6 reel (no caption) </td><td>Reel</td><td>Nov 6, 2026</td><td>78</td><td>52</td><td>2</td><td>0</td><td>2</td><td>1</td></tr><tr><td>Dec 13 reel (Protect retirement from the next market...) </td><td>Reel</td><td>Dec 13, 2026</td><td>76</td><td>54</td><td>2</td><td>0</td><td>0</td><td>0</td></tr><tr><td>Dec 2 reel (no caption) </td><td>Reel</td><td>Dec 2, 2026</td><td>76</td><td>53</td><td>4</td><td>0</td><td>0</td><td>0</td></tr><tr><td>Dec 9 reel (hashtags only) </td><td>Reel</td><td>Dec 9, 2026</td><td>59</td><td>37</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>Dec 10 reel (hashtags only) </td><td>Reel</td><td>Dec 10, 2026</td><td>58</td><td>36</td><td>1</td><td>0</td><td>5</td><td>0</td></tr><tr><td>Dec 15 reel (hashtags only) </td><td>Reel</td><td>Dec 15, 2026</td><td>57</td><td>36</td><td>1</td><td>0</td><td>1</td><td>0</td></tr><tr><td>Dec 11 reel (hashtags only) </td><td>Reel</td><td>Dec 11, 2026</td><td>53</td><td>38</td><td>1</td><td>0</td><td>0</td><td>0</td></tr><tr><td>Dec 16 reel (Downpour on your retirement!, 6:04pm) </td><td>Reel</td><td>Dec 16, 2026</td><td>48</td><td>38</td><td>1</td><td>1</td><td>0</td><td>0</td></tr><tr><td>Dec 3 reel (Great Strategy for Retirement. Grow your...) </td><td>Reel</td><td>Dec 3, 2026</td><td>47</td><td>38</td><td>1</td><td>0</td><td>0</td><td>0</td></tr><tr><td>Dec 21 reel (Financial Seatbelt, would you drive without a seatbelt?, 5:01pm) </td><td>Reel</td><td>Dec 21, 2026</td><td>42</td><td>33</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>Dec 14 reel (hashtags only) </td><td>Reel</td><td>Dec 14, 2026</td><td>36</td><td>29</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>Dec 21 reel (Financial Seatbelt, would you drive without a seatbelt?, 5:05pm) <span class="tag tag-new">New</span></td><td>Reel</td><td>Dec 21, 2026</td><td>34</td><td>26</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>Dec 16 reel (Downpour on your retirement!, 6:08pm) </td><td>Reel</td><td>Dec 16, 2026</td><td>25</td><td>15</td><td>0</td><td>0</td><td>0</td><td>0</td></tr></table></div>
+  <h3>Stories</h3><p class="note extra">32 stories in this range: 1,162 views, 52 interactions, 47 likes, 4 replies, 1 shares. Reach was not shown for stories.</p>
+  
+  <p class="note">Source: Meta Business Suite, Dec 22, 2026, about 12:10 AM Mountain Time (per-post numbers from the Content export; profile totals from the public profile). Profile totals (followers, following, posts) come from the profile header.</p>
+</section>
+
+<section class="plat" id="x">
+  <h2><svg class="picon" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#000"/><path fill="#fff" d="M13.6 10.8 19.4 4h-1.4l-5 5.9L9 4H4.3l6.1 8.9L4.3 20h1.4l5.3-6.2L15.2 20h4.7l-6.3-9.2zm-1.9 2.2-.6-.9-4.9-7h2.1l3.9 5.6.6.9 5.1 7.3h-2.1l-4.1-5.9z"/></svg> X</h2>
+  <p class="sub"><a href="https://x.com/BillRiggsy5">@BillRiggsy5</a></p>
+  <div class="cards cards3">
+    <div class="card x"><div class="n">0</div><div class="l">Followers</div></div>
+    <div class="card x"><div class="n">5</div><div class="l">Posts</div></div>
+    <div class="card x"><div class="n">0</div><div class="l">Following</div></div>
+  </div>
+  <p class="note extra">Account created Dec 15, 2026. 5 posts so far, plus 3 replies Bill added under his Dec 18 post (8 total on X). Newest: Financial Seatbelt (Dec 21, 6:32 PM MT, 6 views). Earlier: How long will it take your money to double? (Dec 18, 2:04 PM MT, 15 views), tax buckets / first paycheck (Dec 17, 7 views), Downpour on your retirement (Dec 16, 13 views) and the MoneyTree post (Dec 16, 27 views).</p>
+  <p class="note">Source: X public profile, Dec 22, 2026, 12:15 AM Mountain Time.</p>
+</section>
+
+
+<section class="plat" id="next">
+  <h2>Try next</h2>
+  <ol class="tips"><li>Make more short videos that answer one clear question.</li><li>Always add a caption that says what people will learn.</li><li>Post regular feed posts instead of stories while the page is still small.</li><li>Ask a question in each post so people feel invited to comment.</li></ol>
+</section>
+
+</div>
+</body>
+</html>
